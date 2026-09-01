@@ -5,6 +5,7 @@ import com.erva.pilatesflow.service.MeasurementService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@CrossOrigin
 @RequestMapping("/api/measurements")
 public class MeasurementController {
 

@@ -5,6 +5,7 @@ import com.erva.pilatesflow.service.HealthConditionService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@CrossOrigin
 @RequestMapping("/api/conditions")
 public class HealthConditionController {
 
