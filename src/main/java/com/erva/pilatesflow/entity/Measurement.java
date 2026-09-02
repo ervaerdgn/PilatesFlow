@@ -21,11 +21,14 @@ public class Measurement {
     private double weight;
     private double FatPercentage;
     private double MusclePercentage;
-
     private double RightArm;
     private double LeftArm;
     private double Waist;
     private double Chest;
     private double RightLeg;
     private double LeftLeg;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User User;
+
 }

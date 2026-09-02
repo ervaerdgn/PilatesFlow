@@ -12,15 +12,14 @@ public class HealthCondition {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @ManyToOne
     @JoinColumn(name = "UserID", nullable = false)
     private User User;
-
     private String BodyPart;
-
     private String ConditionDescription;
-
     private LocalDate ReportDate;
     private boolean IsActive = true;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 }
