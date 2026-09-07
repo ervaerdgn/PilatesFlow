@@ -27,7 +27,6 @@ function BodyMap({ gender, onPartClick }) {
 
             <div onClick={() => onPartClick('Sağ Üst Kol')} style={{...boxStyle, top: '18%', left: '13%', width: '9%', height: '15%', transform: 'rotate(10deg)'}} />
             <div onClick={() => onPartClick('Sağ Alt Kol')} style={{...boxStyle, top: '33%', left: '9%', width: '9%', height: '15%', transform: 'rotate(15deg)'}} />
-
             <div onClick={() => onPartClick('Sol Üst Kol')} style={{...boxStyle, top: '18%', left: '35%', width: '5%', height: '15%', transform: 'rotate(-10deg)'}} />
             <div onClick={() => onPartClick('Sol Alt Kol')} style={{...boxStyle, top: '33%', left: '38%', width: '5%', height: '15%', transform: 'rotate(-15deg)'}} />
 
