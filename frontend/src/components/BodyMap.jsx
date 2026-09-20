@@ -3,7 +3,7 @@ import femaleImage from '../assets/kadın.jpg';
 import maleImage from '../assets/erkek.jpg';
 
 function BodyMap({ gender, onPartClick }) {
-    const currentImage = gender === 'female' ? femaleImage : maleImage;
+    const currentImage = gender === 'Kadın' ? femaleImage : maleImage;
 
     const boxStyle = {
         position: 'absolute',
