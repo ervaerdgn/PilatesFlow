@@ -3,7 +3,7 @@ package com.erva.pilatesflow.service;
 import com.erva.pilatesflow.entity.User;
 import com.erva.pilatesflow.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -14,11 +14,17 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public User registerUser(User user) {
+
+        return userRepository.save(user);
     }
 
-    public User saveUser(User user) {
-        return userRepository.save(user);
+    public User loginUser(String firstName, String lastName, String password) {
+        Optional<User> foundUser = userRepository.findByFirstNameAndLastName(firstName, lastName);
+
+        if (foundUser.isPresent() && foundUser.get().getPassword().equals(password)) {
+            return foundUser.get();
+        }
+        return null;
     }
 }

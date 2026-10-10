@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import femaleImage from '../assets/kadın.jpg';
 import maleImage from '../assets/erkek.jpg';
 
+
 function BodyMap({ gender, onPartClick }) {
     const currentImage = gender === 'Kadın' ? femaleImage : maleImage;
-
+    const [exercises, setExercises] = useState([]);
     const boxStyle = {
         position: 'absolute',
         cursor: 'pointer',
@@ -12,8 +13,27 @@ function BodyMap({ gender, onPartClick }) {
         borderRadius: '10px',
         border: '1px solid rgba(255,255,255,0.3)'
     };
+// Fonksiyon kısmı (setExercises buraya geldi)
+    const fetchExercises = async () => {
+        try {
+            const response = await fetch('http://localhost:8080/api/exercises/filter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    gender: "Kadın",
+                    bodyPart: "Sırt"
+                }),
+            });
+            const data = await response.json();
+            console.log("Backend'den Gelen Hareketler:", data);
+            setExercises(data);
 
+        } catch (error) {
+            console.error("Veri çekilirken hata oluştu:", error);
+        }
+    };
     return (
+
         <div style={{
             position: 'relative', width: '600px', maxWidth: '100%', margin: '0 auto',
             border: '1px solid #eee', borderRadius: '15px', backgroundColor: 'transparent', padding: '20px'
@@ -47,7 +67,22 @@ function BodyMap({ gender, onPartClick }) {
             <div onClick={() => onPartClick('Sol Alt Bacak')} style={{...boxStyle, top: '68%', left: '65%', width: '6%', height: '25%'}} />
             <div onClick={() => onPartClick('Sağ Üst Bacak')} style={{...boxStyle, top: '48%', left: '73%', width: '6%', height: '20%'}} />
             <div onClick={() => onPartClick('Sağ Alt Bacak')} style={{...boxStyle, top: '68%', left: '74%', width: '6%', height: '25%'}} />
+            <button onClick={fetchExercises} style={{ marginTop: '20px', padding: '10px 20px' }}>
+                Hareketleri Getir
+            </button>
 
+            {exercises.length > 0 && (
+                <div style={{ marginTop: '20px', textAlign: 'left' }}>
+                    <h3>Önerilen Hareketler:</h3>
+                    <ul>
+                        {exercises.map((ex, index) => (
+                            <li key={index} style={{ marginBottom: '10px' }}>
+                                <strong>{ex.name}</strong>: {ex.description}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            )}
         </div>
     );
 }
