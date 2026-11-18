@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = "*")
 public class UserController {
 
     private final UserService userService;
@@ -16,22 +16,25 @@ public class UserController {
         this.userService = userService;
     }
     @PostMapping("/register")
-    public ResponseEntity<User> register(@RequestBody User user) {
-        User savedUser = userService.registerUser(user);
+    public ResponseEntity<?> register(@RequestBody User user) {
+        User savedUser = this.userService.registerUser(user);
+        if (savedUser == null) {
+            return ResponseEntity.status(409).body("Daha önce kayıt oldunuz. Lütfen giriş yapın ekranından giriş yapınız.");
+        }
         return ResponseEntity.ok(savedUser);
     }
+
     @PostMapping("/login")
-    public ResponseEntity<User> login(@RequestBody User loginRequest) {
-        User loggedInUser = userService.loginUser(
+    public ResponseEntity<?> login(@RequestBody User loginRequest) {
+        User loggedInUser = this.userService.loginUser(
                 loginRequest.getFirstName(),
                 loginRequest.getLastName(),
                 loginRequest.getPassword()
         );
-
-        if (loggedInUser != null) {
-            return ResponseEntity.ok(loggedInUser);
-        } else {
-            return ResponseEntity.status(401).build();
+        if (loggedInUser == null) {
+            return ResponseEntity.status(401).body("Daha önce kayıt oluşturmadınız. Lütfen yeni bir kayıt oluşturunuz.");
         }
+        return ResponseEntity.ok(loggedInUser);
     }
+
 }

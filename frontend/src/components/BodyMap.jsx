@@ -1,88 +1,104 @@
 import React, { useState } from 'react';
-import femaleImage from '../assets/kadın.jpg';
-import maleImage from '../assets/erkek.jpg';
+import { useLocation } from 'react-router-dom';
+import kadinImg from '../assets/kadın.jpg';
+import erkekImg from '../assets/erkek.jpg';
 
-
-function BodyMap({ gender, onPartClick }) {
-    const currentImage = gender === 'Kadın' ? femaleImage : maleImage;
+function BodyMap() {
+    const location = useLocation();
+    const isNewUser = location.state?.isNewUser;
+    const [gender, setGender] = useState(null);
+    const [selectedPart, setSelectedPart] = useState(null);
     const [exercises, setExercises] = useState([]);
-    const boxStyle = {
-        position: 'absolute',
-        cursor: 'pointer',
-        backgroundColor: 'transparent',
-        borderRadius: '10px',
-        border: '1px solid rgba(255,255,255,0.3)'
-    };
-// Fonksiyon kısmı (setExercises buraya geldi)
-    const fetchExercises = async () => {
-        try {
-            const response = await fetch('http://localhost:8080/api/exercises/filter', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    gender: "Kadın",
-                    bodyPart: "Sırt"
-                }),
-            });
-            const data = await response.json();
-            console.log("Backend'den Gelen Hareketler:", data);
-            setExercises(data);
 
-        } catch (error) {
-            console.error("Veri çekilirken hata oluştu:", error);
-        }
-    };
-    return (
+    if (!gender) {
+        return (
+            <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: '100vh',
+                fontFamily: 'sans-serif',
+                textAlign: 'center'
+            }}>
+                <div style={{
+                    padding: '40px',
+                    borderRadius: '16px',
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
+                    backgroundColor: '#fff'
+                }}>
+                    {isNewUser && (
+                        <h2 style={{ color: '#2e7d32', marginBottom: '12px' }}>
+                            ✅ Başarıyla kaydınız oluşmuştur!
+                        </h2>
+                    )}
+                    <p style={{ fontSize: '20px', fontWeight: 'bold', color: '#444', marginBottom: '28px' }}>
+                        Lütfen cinsiyetinizi seçiniz:
+                    </p>
 
-        <div style={{
-            position: 'relative', width: '600px', maxWidth: '100%', margin: '0 auto',
-            border: '1px solid #eee', borderRadius: '15px', backgroundColor: 'transparent', padding: '20px'
-        }}>
+                    <div style={{ display: 'flex', gap: '20px', justifyContent: 'center' }}>
+                        <button
+                            onClick={() => setGender('kadin')}
+                            style={{
+                                padding: '14px 36px',
+                                fontSize: '16px',
+                                fontWeight: 'bold',
+                                borderRadius: '10px',
+                                border: 'none',
+                                backgroundColor: '#ec407a',
+                                color: '#fff',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            Kadın
+                        </button>
 
-            <img src={currentImage} alt="Anatomi Haritası" style={{ width: '100%', height: 'auto', display: 'block' }} />
-            <div onClick={() => onPartClick('Baş')} style={{...boxStyle, top: '4%', left: '24%', width: '7%', height: '11%', borderRadius: '50%'}} />
-
-            <div onClick={() => onPartClick('Göğüs')} style={{...boxStyle, top: '16%', left: '20%', width: '14%', height: '12%', backgroundColor: 'transparent'}} />
-            <div onClick={() => onPartClick('Karın')} style={{...boxStyle, top: '28%', left: '21%', width: '12%', height: '16%', backgroundColor: 'transparent'}} />
-
-            <div onClick={() => onPartClick('Sağ Üst Kol')} style={{...boxStyle, top: '18%', left: '13%', width: '9%', height: '15%', transform: 'rotate(10deg)'}} />
-            <div onClick={() => onPartClick('Sağ Alt Kol')} style={{...boxStyle, top: '33%', left: '9%', width: '9%', height: '15%', transform: 'rotate(15deg)'}} />
-            <div onClick={() => onPartClick('Sol Üst Kol')} style={{...boxStyle, top: '18%', left: '35%', width: '5%', height: '15%', transform: 'rotate(-10deg)'}} />
-            <div onClick={() => onPartClick('Sol Alt Kol')} style={{...boxStyle, top: '33%', left: '38%', width: '5%', height: '15%', transform: 'rotate(-15deg)'}} />
-
-            <div onClick={() => onPartClick('Sağ Üst Bacak')} style={{...boxStyle, top: '48%', left: '21%', width: '6%', height: '20%'}} />
-            <div onClick={() => onPartClick('Sağ Alt Bacak')} style={{...boxStyle, top: '68%', left: '20%', width: '6%', height: '25%'}} />
-            <div onClick={() => onPartClick('Sol Üst Bacak')} style={{...boxStyle, top: '48%', left: '28%', width: '6%', height: '20%'}} />
-            <div onClick={() => onPartClick('Sol Alt Bacak')} style={{...boxStyle, top: '68%', left: '28%', width: '6%', height: '25%'}} />
-
-            <div onClick={() => onPartClick('Sırt')} style={{...boxStyle, top: '16%', left: '66%', width: '14%', height: '28%', backgroundColor: 'transparent'}} />
-
-            <div onClick={() => onPartClick('Sol Üst Kol')} style={{...boxStyle, top: '18%', left: '59%', width: '8%', height: '15%', transform: 'rotate(10deg)'}} />
-            <div onClick={() => onPartClick('Sol Alt Kol')} style={{...boxStyle, top: '33%', left: '55%', width: '8%', height: '15%', transform: 'rotate(15deg)'}} />
-
-            <div onClick={() => onPartClick('Sağ Üst Kol')} style={{...boxStyle, top: '18%', left: '81%', width: '5%', height: '15%', transform: 'rotate(-10deg)'}} />
-            <div onClick={() => onPartClick('Sağ Alt Kol')} style={{...boxStyle, top: '33%', left: '85%', width: '5%', height: '15%', transform: 'rotate(-15deg)'}} />
-
-            <div onClick={() => onPartClick('Sol Üst Bacak')} style={{...boxStyle, top: '48%', left: '66%', width: '6%', height: '20%'}} />
-            <div onClick={() => onPartClick('Sol Alt Bacak')} style={{...boxStyle, top: '68%', left: '65%', width: '6%', height: '25%'}} />
-            <div onClick={() => onPartClick('Sağ Üst Bacak')} style={{...boxStyle, top: '48%', left: '73%', width: '6%', height: '20%'}} />
-            <div onClick={() => onPartClick('Sağ Alt Bacak')} style={{...boxStyle, top: '68%', left: '74%', width: '6%', height: '25%'}} />
-            <button onClick={fetchExercises} style={{ marginTop: '20px', padding: '10px 20px' }}>
-                Hareketleri Getir
-            </button>
-
-            {exercises.length > 0 && (
-                <div style={{ marginTop: '20px', textAlign: 'left' }}>
-                    <h3>Önerilen Hareketler:</h3>
-                    <ul>
-                        {exercises.map((ex, index) => (
-                            <li key={index} style={{ marginBottom: '10px' }}>
-                                <strong>{ex.name}</strong>: {ex.description}
-                            </li>
-                        ))}
-                    </ul>
+                        <button
+                            onClick={() => setGender('erkek')}
+                            style={{
+                                padding: '14px 36px',
+                                fontSize: '16px',
+                                fontWeight: 'bold',
+                                borderRadius: '10px',
+                                border: 'none',
+                                backgroundColor: '#42a5f5',
+                                color: '#fff',
+                                cursor: 'pointer'
+                            }}
+                        >
+                            Erkek
+                        </button>
+                    </div>
                 </div>
-            )}
+            </div>
+        );
+    }
+
+    return (
+        <div style={{ textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>
+            <div style={{ marginBottom: '15px' }}>
+                <button
+                    onClick={() => setGender(null)}
+                    style={{
+                        padding: '8px 16px',
+                        borderRadius: '8px',
+                        border: '1px solid #ccc',
+                        backgroundColor: '#f5f5f5',
+                        cursor: 'pointer'
+                    }}
+                >
+                    ← Cinsiyet Değiştir
+                </button>
+            </div>
+
+            <div style={{ position: 'relative', display: 'inline-block' }}>
+                <img
+                    src={gender === 'kadin' ? kadinImg : erkekImg}
+                    alt={gender === 'kadin' ? 'Kadın Vücudu' : 'Erkek Vücudu'}
+                    style={{ maxHeight: '550px', width: 'auto' }}
+                />
+
+            </div>
         </div>
     );
 }

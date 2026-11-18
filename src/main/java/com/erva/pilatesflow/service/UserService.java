@@ -15,16 +15,16 @@ public class UserService {
     }
 
     public User registerUser(User user) {
-
+        if (userRepository.existsByFirstNameAndLastName(user.getFirstName(), user.getLastName())) {
+            return null;
+        }
         return userRepository.save(user);
     }
 
     public User loginUser(String firstName, String lastName, String password) {
-        Optional<User> foundUser = userRepository.findByFirstNameAndLastName(firstName, lastName);
-
-        if (foundUser.isPresent() && foundUser.get().getPassword().equals(password)) {
-            return foundUser.get();
-        }
-        return null;
+        return userRepository
+                .findFirstByFirstNameAndLastNameAndPassword(firstName, lastName, password)
+                .orElse(null);
     }
+
 }
