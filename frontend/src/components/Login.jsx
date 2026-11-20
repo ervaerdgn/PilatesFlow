@@ -26,9 +26,10 @@ function Login() {
             });
 
             if (response.ok) {
-                // Kayıt olduysa isNewUser: true, giriş yaptıysa false gönderiyoruz
+                const userData = await response.json();
+                localStorage.setItem('user', JSON.stringify(userData));
                 navigate('/dashboard', { state: { isNewUser: isRegistering } });
-            } else {
+            }else {
                 const errorText = await response.text();
                 setErrorMessage(errorText || 'Bir hata oluştu. Lütfen tekrar deneyiniz.');
             }
