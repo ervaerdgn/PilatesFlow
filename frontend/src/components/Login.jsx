@@ -23,7 +23,7 @@ function Login() {
 
         if (mode === 'forgot') {
             try {
-                const response = await fetch('http://localhost:8080/api/users/reset-password', {
+                const response = await fetch('https://pilatesflow-api.onrender.com://localhost:8080/api/users/reset-password', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ firstName, lastName, recoveryPhone, newPassword }),
@@ -47,8 +47,8 @@ function Login() {
 
         const isRegistering = mode === 'register';
         const endpoint = isRegistering
-            ? 'http://localhost:8080/api/users/register'
-            : 'http://localhost:8080/api/users/login';
+            ? 'https://pilatesflow-api.onrender.com/api/users/register'
+            : 'https://pilatesflow-api.onrender.com/api/users/login';
 
         const payload = isRegistering
             ? { firstName, lastName, password, recoveryPhone }
@@ -77,7 +77,7 @@ function Login() {
     const handleToggleUsers = async () => {
         if (!showUsers) {
             try {
-                const response = await fetch('http://localhost:8080/api/users/names');
+                const response = await fetch('https://pilatesflow-api.onrender.com/api/users/names');
                 if (response.ok) {
                     const data = await response.json();
                     setUserNames(data);

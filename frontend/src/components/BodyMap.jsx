@@ -88,14 +88,14 @@ function BodyMap() {
     // Ölçümleri ve rahatsızlık geçmişini PostgreSQL'den çek
     useEffect(() => {
         if (userId) {
-            fetch(`http://localhost:8080/api/measurements/user/${userId}`)
+            fetch(`https://pilatesflow-api.onrender.com/api/measurements/user/${userId}`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (Array.isArray(data)) setMeasurements(data);
                 })
                 .catch((err) => console.error('Ölçümler alınamadı:', err));
 
-            fetch(`http://localhost:8080/api/health-conditions/user/${userId}`)
+            fetch(`https://pilatesflow-api.onrender.com/api/health-conditions/user/${userId}`)
                 .then((res) => res.json())
                 .then((data) => {
                     if (Array.isArray(data)) setHistoryList(data);
@@ -118,7 +118,7 @@ function BodyMap() {
         };
 
         try {
-            const response = await fetch('http://localhost:8080/api/health-conditions', {
+            const response = await fetch('https://pilatesflow-api.onrender.com/api/health-conditions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
@@ -154,7 +154,7 @@ function BodyMap() {
         };
 
         try {
-            const response = await fetch('http://localhost:8080/api/measurements', {
+            const response = await fetch('https://pilatesflow-api.onrender.com/api/measurements', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload),
@@ -189,7 +189,7 @@ function BodyMap() {
 
         if (deleteTarget.type === 'account') {
             try {
-                const response = await fetch(`http://localhost:8080/api/users/${userId}`, {
+                const response = await fetch(`https://pilatesflow-api.onrender.com/api/users/${userId}`, {
                     method: 'DELETE',
                 });
                 if (response.ok) {
@@ -207,8 +207,8 @@ function BodyMap() {
 
         const url =
             deleteTarget.type === 'measurement'
-                ? `http://localhost:8080/api/measurements/${deleteTarget.id}`
-                : `http://localhost:8080/api/health-conditions/${deleteTarget.id}`;
+                ? `https://pilatesflow-api.onrender.com/api/measurements/${deleteTarget.id}`
+                : `https://pilatesflow-api.onrender.com/api/health-conditions/${deleteTarget.id}`;
 
         try {
             const response = await fetch(url, { method: 'DELETE' });
@@ -230,7 +230,7 @@ function BodyMap() {
         e.preventDefault();
         setSettingsMsg('');
         try {
-            const response = await fetch(`http://localhost:8080/api/users/${userId}`, {
+            const response = await fetch(`https://pilatesflow-api.onrender.com/api/users/${userId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(settingsForm),
