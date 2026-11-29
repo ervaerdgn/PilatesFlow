@@ -5,30 +5,25 @@ import lombok.Data;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "Measurements")
+@Table(name = "user_measurements")
 @Data
 public class Measurement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long ID;
+    private Long id;
 
     @ManyToOne
-    @JoinColumn(name = "UserID", nullable = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
     private LocalDate measurementDate;
     private double weight;
-    private double FatPercentage;
-    private double MusclePercentage;
-    private double RightArm;
-    private double LeftArm;
-    private double Waist;
-    private double Chest;
-    private double RightLeg;
-    private double LeftLeg;
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
-    private User User;
-
+    private double chest;
+    private double waist;
+    private double hip;
+    private double rightArm;
+    private double leftArm;
+    private double rightLeg;
+    private double leftLeg;
 }
