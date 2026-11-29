@@ -17,8 +17,10 @@
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
+
+  color-scheme: light;
+  color: #213547;
+  background-color: #ffffff;
   background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;

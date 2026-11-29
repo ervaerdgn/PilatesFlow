@@ -317,16 +317,16 @@ function BodyMap() {
                     📅 Rahatsızlık Geçmişim
                 </button>
 
-                <button onClick={() => setGender(null)} style={{ padding: '12px', textAlign: 'left', borderRadius: '8px', border: '1px solid #ccc', cursor: 'pointer', backgroundColor: '#fff', marginTop: 'auto' }}>
+                <button onClick={() => setGender(null)} style={{ padding: '12px', textAlign: 'left', borderRadius: '8px', border: '1px solid #ccc', cursor: 'pointer', backgroundColor: '#fff', color: '#333', marginTop: 'auto' }}>
                     🔄 Cinsiyet Değiştir
                 </button>
 
-                <button onClick={() => { localStorage.removeItem('user'); navigate('/'); }} style={{ padding: '12px', textAlign: 'left', borderRadius: '8px', border: 'none', cursor: 'pointer', backgroundColor: '#ffebee', color: '#c62828', fontWeight: 'bold' }}>
+                <button onClick={() => { if (window.confirm('Çıkış yapmak istediğinize emin misiniz?')) { localStorage.removeItem('user'); navigate('/'); } }} style={{ padding: '12px', textAlign: 'left', borderRadius: '8px', border: 'none', cursor: 'pointer', backgroundColor: '#ffebee', color: '#c62828', fontWeight: 'bold' }}>
                     🚪 Çıkış Yap
                 </button>
             </div>
 
-            {/* ANA İÇERİK ALANI */}
+
             <div style={{ flex: 1, padding: '30px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 {/* SEKME 1: VÜCUT HARİTASI */}
                 {activeTab === 'bodymap' && (
