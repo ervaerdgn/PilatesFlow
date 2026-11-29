@@ -3,6 +3,9 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import kadinImg from '../assets/kadın.jpg';
 import erkekImg from '../assets/erkek.jpg';
 import boyunImg from '../assets/boyun.png';
+import kolImg from '../assets/kol.jpg';
+import sırtImg from '../assets/sırt.png';
+import bacakImg from '../assets/bacak.png';
 
 const exerciseData = {
     boyun: {
@@ -14,31 +17,31 @@ const exerciseData = {
     },
     sag_kol: {
         name: 'Sağ Kol',
-        exerciseTitle: 'Pilates Arm Circles (Kol Daireleri)',
+        exerciseTitle: 'Pilates Triceps',
         description:
             'Ayakta dik durun, kollarınızı omuz hizasında yanlara açın. Avuç içleriniz yere baksın. Sağ kolunuzla önce öne doğru 10 küçük daire, ardından geriye doğru 10 küçük daire çizin. Omuz ve kol kaslarındaki gerginliği azaltır.',
-        image: '',
+        image: kolImg,
     },
     sol_kol: {
         name: 'Sol Kol',
-        exerciseTitle: 'Pilates Triceps ve Omuz Esnetme',
+        exerciseTitle: 'Pilates Triceps ',
         description:
             'Sol kolunuzu göğsünüzün üzerinden sağ tarafa doğru uzatın, sağ elinizle dirseğinizden hafifçe destekleyerek 20 saniye esnetin. Ardından yavaşça bırakın. 3 set tekrarlayın.',
-        image: '',
+        image: kolImg,
     },
     bel: {
         name: 'Bel / Sırt',
         exerciseTitle: 'Kedi-İnek Hareketi (Cat-Cow Stretch)',
         description:
             'Elleriniz omuz hizasında, dizleriniz kalça hizasında olacak şekilde dört ayak pozisyonuna gelin. Nefes alırken belinizi hafifçe çukurlaştırıp karşıya bakın, nefes verirken sırtınızı kambur yapıp başınızı içeri alın. 12 tekrar uygulayın.',
-        image: '',
+        image: sırtImg,
     },
     bacak: {
         name: 'Bacak',
         exerciseTitle: 'Yan Bacak Kaldırma (Side Leg Lifts)',
         description:
-            'Matın üzerine yan uzanın, alttaki bacağınızı hafifçe bükün, üstteki bacağınızı düz uzatın. Nefes vererek üstteki bacağınızı yavaşça yukarı kaldırın ve kontrollü şekilde indirin. Her iki bacak için 15 tekrar yapın.',
-        image: '',
+            'Matın üzerine yan uzanın, alttaki bacağınızı hafifçe bükün, üstteki bacağınızı düz uzatın. Nefes vererek üstteki bacağınızı yavaşça yukarı kaldırın ve kontrollü şekilde indirin. Her iki bacak için 15 tekrar yapın. Ya da örnek resimde gördüğünüz gibi ayakta bu hareketleri tekrarlayın.',
+        image: bacakImg,
     },
 };
 
