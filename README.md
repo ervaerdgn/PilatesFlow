@@ -35,28 +35,28 @@
 ### 1. User Registration
 New users can create an account by providing their first name, last name, password, and a recovery phone number for future password resets.
 
-![User Registration](screenshots/1 register.png)
+![User Registration](screenshots/1%20register.png)
 
 ---
 
 ### 2. Login & Registered Users List
 Returning users can log in with their credentials. The screen also includes a toggleable list to view registered users in the system.
 
-![Login Screen](screenshots/2 login.png)
+![Login Screen](screenshots/2%20login.png)
 
 ---
 
 ### 3. Invalid Password Handling
 If an incorrect password is entered, the application provides immediate feedback and displays a direct link to the password recovery flow.
 
-![Wrong Password Warning](screenshots/3 wrong-password.png)
+![Wrong Password Warning](screenshots/3%20wrong-password.png)
 
 ---
 
 ### 4. Password Reset
 Users who forget their password can securely set a new one by verifying their name and registered recovery phone number.
 
-![Password Reset](screenshots/4 reset-password.png)
+![Password Reset](screenshots/4%20reset-password.png)
 
 ---
 
@@ -69,7 +69,7 @@ If a user tries to log in with credentials that do not exist in the system, the 
 ### 6. Gender Selection
 After logging in, users select their gender to load the corresponding anatomical body map. This preference can be switched at any time from the sidebar.
 
-![Gender Selection](screenshots/5 gender-selection.png)
+![Gender Selection](screenshots/5%20gender-selection.png)
 
 ---
 
@@ -82,8 +82,8 @@ Users are presented with an interactive anatomical diagram tailored to their sel
     <td align="center"><strong>Male Body Anatomy</strong></td>
   </tr>
   <tr>
-    <td><img src="screenshots/6 anatomy-female.png" alt="Female Body Anatomy" width="100%"/></td>
-    <td><img src="screenshots/7 anatomy-male.png" alt="Male Body Anatomy" width="100%"/></td>
+    <td><img src="screenshots/6%20anatomy-female.png" alt="Female Body Anatomy" width="100%"/></td>
+    <td><img src="screenshots/7%20anatomy-male.png" alt="Male Body Anatomy" width="100%"/></td>
   </tr>
 </table>
 
@@ -92,28 +92,28 @@ Users are presented with an interactive anatomical diagram tailored to their sel
 ### 8. Selected Region & Exercise Recommendation
 Clicking on a specific region (e.g., **Neck / Boyun**) highlights the area and provides a targeted Pilates exercise along with visual step-by-step illustrations and instructions.
 
-![Selected Region and Exercise](screenshots/8 selected-region.png)
+![Selected Region and Exercise](screenshots/8%20selected-region.png)
 
 ---
 
 ### 9. Body Measurement Tracking Table
 Users can track their physical progress by recording dated measurements—including weight, chest, abdomen, hip, arms, and legs—and manage past entries.
 
-![Measurement Tracking Table](screenshots/9 measurement.png)
+![Measurement Tracking Table](screenshots/9%20measurement.png)
 
 ---
 
 ### 10. Discomfort & Exercise History
 Every time a user selects a discomfort area and views an exercise, it is automatically logged with the date so they can monitor their recurring pain points and routines.
 
-![Discomfort and Exercise History](screenshots/10 history.png)
+![Discomfort and Exercise History](screenshots/10%20history.png)
 
 ---
 
 ### 11. Account Settings
 Users can update their name, surname, recovery phone number, or password, as well as permanently delete their account and associated data.
 
-![Account Settings](screenshots/11 settings.png)
+![Account Settings](screenshots/11%20settings.png)
 
 ---
 
